@@ -132,15 +132,42 @@ kicad-cli sch erc voice-assistant.kicad_sch ; kicad-cli pcb drc --schematic-pari
 
 `gen_pcb.py` écrase la carte : toute retouche manuelle dans KiCad est perdue. Choisir l'un ou l'autre.
 
-## 7. Limites et à faire avant fabrication
+## 7. État et reprise (2026-12-09)
 
-1. **Mesurer** les cotes du §2 (surtout entraxes ESP32 et ampli, diamètre et écrou du R503, dépassement des oreilles du HP).
-2. **Pas de modèle 3D** : le bilan des hauteurs vient des fiches et d'hypothèses, pas d'un assemblage.
-3. L'ESP32, l'ampli et le micro ont des empreintes **déduites de photos et de fiches vendeurs** : imprimer la carte à l'échelle 1:1
-   sur papier (`kicad-cli pcb export pdf`) et poser les vrais modules dessus avant de commander.
-4. Interprétation du 21 mm (§4.1) à confirmer.
-5. Pas de gerbers produits : à exporter une fois les cotes confirmées.
-6. Rien n'est essayé électriquement ; refaire les contrôles au multimètre de `BROCHAGE.md` §8 sur la première carte.
+**Fait** : schéma, carte routée 2 couches (DRC 0, ERC 0, parité schéma/carte OK, `check_pins.py` OK), PDF 1:1
+([pcb-echelle-1.pdf](pcb-echelle-1.pdf), `hardware/scripts/gen_pdf.py`), gerbers prêts dans `hardware/fab/` :
+`voice-assistant-eurocircuits.zip` (9 fichiers, 2 couches, épaisseur 1,55 mm côté Eurocircuits), `voice-assistant-aisler.zip`
+(HASL sans plomb, **cuivre 35 µm**, pas 70 µm) et `voice-assistant-gerbers.zip` (générique). Carte conforme aux règles d'Aisler
+relevées sur leur forum (piste 0,25, isolement 0,2, vias 0,4/0,8, sérigraphie 0,15, trous à 0,3 mm l'un de l'autre, cuivre
+rempli à 0,5 mm du bord). **Rien n'est commandé, fabriqué ni essayé.** Fabricant : non choisi (Eurocircuits : contrôle de fichiers et
+test électrique, sans doute plus cher ; Aisler : plus simple, 3 cartes minimum ; aucun prix relevé).
+
+**À faire, dans l'ordre**
+
+1. **Essai papier** (le plus important) : imprimer `pcb-echelle-1.pdf` à 100 %, vérifier la règle de 50 mm, poser le Super Mini
+   (entraxe 15,24 mm supposé), l'ampli (7 trous + 2 trous de bornier), le micro (2 × 3 trous), le R503 sur le cercle de 25 mm
+   (écrou 30 mm supposé), le haut-parleur (oreilles non cotées). Corriger `hardware/scripts/design.py` si une cote est fausse,
+   puis régénérer (§6) **et ré-exporter les gerbers**.
+2. **Noms des broches de l'ampli** : ajouter `LRC BCLK DIN GAIN SD GND Vin` sur l'empreinte (faces avant et arrière, comme pour
+   l'ESP32). Aujourd'hui seul le plot carré marque la broche 1 : un module enfiché à 180° mettrait le 5 V sur sa masse.
+3. **Confirmer les 21 mm** : hauteur intérieure libre ou extérieure (§4.1) ?
+4. **Commander** : faire passer les gerbers dans le contrôle du fabricant (Eurocircuits : PCB Checker, qui donne la classe de
+   perçage des vias de 0,4 mm ; Aisler : extension KiCad « AISLER Push » en repli) avant de payer.
+5. Première carte : contrôles au multimètre de `BROCHAGE.md` §8 avant d'enficher les modules ; ESP32 USB-C alimenté sans
+   le haut-parleur d'abord.
+
+**Pièges**
+
+- Les photos des modules (`max98357A.jpg`, `inmp441.jpg`, `r503.jpg`, `HP.jpg`, `esp32-s3-super-mini-board.jpg`) sont dans
+  `~/Téléchargements/`, pas dans le dépôt : les cotes « photo » en viennent.
+- `gen_pcb.py` **écrase la carte** et remet les règles du projet dans `voice-assistant.kicad_pro` (`fix_project_rules()` : trous à
+  0,3 mm, texte de sérigraphie à 0,15 mm). KiCad ouvert sur le projet peut réécrire ce fichier : le fermer avant de régénérer et de
+  commiter. Aucune retouche manuelle de la carte n'est conservée.
+- Après toute régénération de la carte, ré-exporter les trois jeux de gerbers et le PDF (commandes dans l'historique git,
+  messages des commits `Carte : gerbers…`).
+- Points secondaires connus : des pistes passent sous quelques noms de broches de l'ESP32 et sous `MARRON` ; les 223 vias de
+  couture ressemblent à des trous sur le PDF (les trous de composants sont les gros plots) ; le plan de masse est à 0,5 mm du bord ;
+  pas de modèle 3D (hauteurs d'après les fiches) ; rien d'essayé électriquement.
 
 ## 8. Nomenclature
 
