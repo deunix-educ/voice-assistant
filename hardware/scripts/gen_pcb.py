@@ -28,7 +28,7 @@ G = 0.1              # pas de la grille de routage
 GW, GH = int(round(D.BOARD_W / G)) + 1, int(round(D.BOARD_H / G)) + 1
 
 
-REF_HIDE = {"SW1", "LS1", "H1", "H2", "H3", "H4"}
+REF_HIDE = {"SW1", "LS1", "H1", "H2", "H3", "H4", "U1", "C2"}   # U1 : sa référence tombait hors de la carte ; C2 : chevauchait D1
 REF_AT = {"D1": (46.3, 30.4), "D2": (46.3, 40.8)}
 
 
