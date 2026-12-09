@@ -93,9 +93,10 @@ class FP:
         self.body += (f'\t(fp_circle (center {F(cx)} {F(cy)}) (end {F(cx + r)} {F(cy)}) '
                       f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
 
-    def text(self, s, x, y, layer="F.SilkS", size=0.8, ang=0):
+    def text(self, s, x, y, layer="F.SilkS", size=0.8, ang=0, justify=None):
+        j = f" (justify {justify})" if justify else ""
         self.body += (f'\t(fp_text user "{s}" (at {F(x)} {F(y)} {ang}) (layer "{layer}") '
-                      f'(effects (font (size {size} {size}) (thickness 0.12))))\n')
+                      f'(effects (font (size {size} {size}) (thickness 0.12)){j}))\n')
 
     def pad(self, num, x, y, d=1.7, drill=1.0, square=False):
         shape = "rect" if square else "circle"
@@ -122,6 +123,9 @@ def fp_esp():
         y = D.ESP_PIN0_Y + 2.54 * i
         f.pad(i + 1, x0, y, square=(i == 0))
         f.pad(i + 10, x0 + D.ESP_ROW, y, square=False)
+        # noms des broches, à l'intérieur du module (visibles avant l'enfichage, pour poser les barrettes)
+        f.text(D.ESP_LEFT[i][1], x0 + 1.4, y, "F.SilkS", 0.8, 0, "left")
+        f.text(D.ESP_RIGHT[i][1], x0 + D.ESP_ROW - 1.4, y, "F.SilkS", 0.8, 0, "right")
     f.rect(0, 0, D.ESP_W, D.ESP_L, "F.SilkS")
     f.rect(-0.25, -0.25, D.ESP_W + 0.25, D.ESP_L + 0.25, "F.CrtYd", 0.05)
     ux = (D.ESP_W - D.ESP_USB_W) / 2

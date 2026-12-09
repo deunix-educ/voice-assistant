@@ -28,8 +28,8 @@ G = 0.1              # pas de la grille de routage
 GW, GH = int(round(D.BOARD_W / G)) + 1, int(round(D.BOARD_H / G)) + 1
 
 
-REF_HIDE = {"SW1", "LS1", "H1", "H2", "H3", "H4", "U1", "C2"}   # U1 : sa référence tombait hors de la carte ; C2 : chevauchait D1
-REF_AT = {"D1": (46.3, 30.4), "D2": (46.3, 40.8)}
+REF_HIDE = {"SW1", "LS1", "H1", "H2", "H3", "H4", "U1", "C2", "D1", "D2"}   # U1 : sa référence tombait hors de la carte ; C2 : chevauchait D1
+REF_AT = {}
 
 
 def load_fp(libid):
@@ -459,6 +459,10 @@ def build():
     text("R503 (axe, filetage M25)", D.SENSOR_C[0], D.SENSOR_C[1] + 6, pcbnew.Dwgs_User, 1.0)
     text("HP 27x30x15 sous le couvercle", (x0 + x1) / 2, (y0 + y1) / 2, pcbnew.Dwgs_User, 1.0)
     text("ASSISTANT VOCAL  rev A", 70.0, 3.0, pcbnew.F_SilkS, 1.0)
+    # fonctions des LED (référence + rôle) et du bouton ; le carré est la cathode (GND)
+    text("D1 ETAT", 45.0, 29.8, pcbnew.F_SilkS, 0.8)
+    text("D2 DEMO", 46.3, 40.8, pcbnew.F_SilkS, 0.8)
+    text("PTT", 65.2, 40.05, pcbnew.F_SilkS, 1.0)
 
     board.Save(OUT)
     b2 = pcbnew.LoadBoard(OUT)          # remplissage des plans sur la carte rechargée (connectivité construite)
