@@ -126,6 +126,7 @@ la carte sortent du même `design.py`, ce qui garantit leur parité). Il faut `p
 ```
 cd hardware/scripts
 python3 gen_libs.py && python3 gen_schematic.py && python3 gen_pcb.py && python3 check_pins.py && python3 gen_figures.py
+python3 gen_pdf.py        # docs/pcb-echelle-1.pdf : carte à l'échelle 1:1 (sans plans de masse) pour essayer les modules sur papier
 kicad-cli sch erc voice-assistant.kicad_sch ; kicad-cli pcb drc --schematic-parity voice-assistant.kicad_pcb   # depuis hardware/
 ```
 
