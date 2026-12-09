@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="972" height="445" viewBox="0 0 972 445" font-family="DejaVu Sans, sans-serif">
+<rect width="100%" height="100%" fill="#fbfbf8"/>
+<text x="54.0" y="22" font-size="17" font-weight="bold" fill="#1b1b1b">Bilan des hauteurs : vue de côté (projection sur la longueur, volume 96 × 21 mm)</text>
+<rect x="54.0" y="98.0" width="864.0" height="189.0" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="7 4"/>
+<rect x="54.0" y="80.0" width="864.0" height="18.0" fill="#d8d8d0" stroke="#999"/>
+<rect x="54.0" y="287.0" width="864.0" height="18.0" fill="#d8d8d0" stroke="#999"/>
+<text x="333.0" y="75.0" font-size="11" fill="#666">couvercle (2 mm supposés)</text>
+<rect x="63.0" y="259.1" width="846.0" height="14.4" fill="#1f5a3a"/>
+<rect x="81.0" y="273.5" width="36.0" height="13.5" fill="#999"/>
+<rect x="855.0" y="273.5" width="36.0" height="13.5" fill="#999"/>
+<rect x="81.0" y="80.0" width="225.0" height="135.0" fill="#e8c14a" fill-opacity="0.55" stroke="#b8932a" stroke-width="2"/>
+<rect x="67.5" y="44.0" width="252.0" height="36.0" fill="#e8c14a" stroke="#b8932a" stroke-width="2"/>
+<rect x="58.5" y="98.0" width="270.0" height="27.0" fill="#c9a43a" fill-opacity="0.7" stroke="#b8932a"/>
+<rect x="306.0" y="196.1" width="162.0" height="40.5" fill="#2f6fb0" fill-opacity="0.75" stroke="#2f6fb0" stroke-width="1.5"/>
+<text x="387.0" y="192.1" font-size="11" fill="#222" text-anchor="middle">ESP32-S3</text>
+<rect x="480.59999999999997" y="213.20000000000002" width="167.4" height="23.4" fill="#2f9b6a" fill-opacity="0.75" stroke="#2f9b6a" stroke-width="1.5"/>
+<text x="564.3000000000001" y="207.20000000000002" font-size="11" fill="#222" text-anchor="middle">MAX98357A</text>
+<rect x="324.0" y="213.20000000000002" width="126.0" height="23.4" fill="#8a5fb5" fill-opacity="0.75" stroke="#8a5fb5" stroke-width="1.5"/>
+<text x="387.0" y="227.20000000000002" font-size="11" fill="#222" text-anchor="middle">INMP441</text>
+<rect x="551.25" y="151.10000000000002" width="72.0" height="108.0" fill="#c28a2c" fill-opacity="0.75" stroke="#c28a2c" stroke-width="1.5"/>
+<text x="587.25" y="147.10000000000002" font-size="11" fill="#222" text-anchor="middle">C1</text>
+<rect x="553.5" y="214.1" width="76.5" height="45.0" fill="#777" fill-opacity="0.75" stroke="#777" stroke-width="1.5"/>
+<rect x="457.2" y="205.1" width="44.10000000000005" height="54.0" fill="#c0392b" fill-opacity="0.75" stroke="#c0392b" stroke-width="1.5"/>
+<text x="479.25" y="185.1" font-size="11" fill="#222" text-anchor="middle">LED</text>
+<rect x="666.0" y="98.0" width="243.0" height="135.0" fill="#555" fill-opacity="0.75" stroke="#555" stroke-width="1.5"/>
+<text x="787.5" y="94.0" font-size="11" fill="#222" text-anchor="middle">HP</text>
+<line x1="202.5" y1="215.0" x2="202.5" y2="259.1" stroke="#c0392b" stroke-width="1.2"/>
+<text x="206.5" y="241.05" font-size="11" fill="#c0392b">4.9 mm libres sous le R503</text>
+<line x1="783.0" y1="259.1" x2="783.0" y2="233.0" stroke="#c0392b" stroke-width="1.2"/>
+<text x="697.0" y="250.05" font-size="11" fill="#c0392b">2.9 mm sous le HP</text>
+<line x1="598.5" y1="151.10000000000002" x2="598.5" y2="98.0" stroke="#c0392b" stroke-width="1.2"/>
+<text x="602.5" y="128.55" font-size="11" fill="#c0392b">5.9 mm</text>
+<text x="54.0" y="331.0" font-size="12" fill="#333">z = 0 : fond intérieur. Carte sur plots de 1.5 mm (dessus à z = 3.1). Modules sur barrettes mâles de 2.5 mm.</text>
+<text x="54.0" y="349.0" font-size="12" fill="#333">Sur supports femelles (8,5 mm), le plus haut reste l'ESP32-S3 à z ≈ 16.1 mm.</text>
+<text x="54.0" y="367.0" font-size="12" fill="#333">R503 : hauteur totale 19 mm dont 15 mm derrière la collerette ; arrière à z = 8 mm si le couvercle fait 2 mm.</text>
+</svg>

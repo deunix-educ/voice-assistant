@@ -1,0 +1,10 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "voice_assistant")(type "KiCad")(uri "${KIPRJMOD}/lib/voice_assistant.pretty")(options "")(descr "Modules de l'assistant vocal"))
+  (lib (name "Capacitor_SMD")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Capacitor_SMD.pretty")(options "")(descr "KiCad"))
+  (lib (name "Capacitor_THT")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Capacitor_THT.pretty")(options "")(descr "KiCad"))
+  (lib (name "Resistor_SMD")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Resistor_SMD.pretty")(options "")(descr "KiCad"))
+  (lib (name "LED_THT")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/LED_THT.pretty")(options "")(descr "KiCad"))
+  (lib (name "Button_Switch_THT")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Button_Switch_THT.pretty")(options "")(descr "KiCad"))
+  (lib (name "MountingHole")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/MountingHole.pretty")(options "")(descr "KiCad"))
+)

@@ -70,3 +70,11 @@ firmware/.pio/
 
 # --- PlatformIO isolé ---
 .pio-venv/
+
+# --- KiCad (hardware/) : fichiers de travail locaux
+hardware/*-backups/
+hardware/fp-info-cache
+hardware/*.kicad_prl
+hardware/_autosave-*
+hardware/.history/
+hardware/~*.lck

@@ -91,6 +91,7 @@ Schéma de **tout le montage** (micro, ampli, haut-parleur, capteur, bouton, LED
 ### 1.5 Carte ESP32-S3 Mini — branche `fingerprint`, étape F5
 
 Schéma complet, avec rails d'alimentation et découplage : **[wiring-esp32-s3.svg](wiring-esp32-s3.svg)** (aperçu : [wiring-esp32-s3.png](wiring-esp32-s3.png)).
+Version sur circuit imprimé (schéma KiCad, carte 94 × 44 mm, étude de montage dans 96 × 46 × 21 mm) : **[PCB.md](PCB.md)**.
 
 Carte de petite taille (environ 24 × 18 mm), **18 broches** à souder ou à braser, USB-C, **flash 4 Mo**, boutons
 BOOT et RESET, LED RVB étiquetée 48. Environnement PlatformIO `esp32s3mini`, brochage dans
