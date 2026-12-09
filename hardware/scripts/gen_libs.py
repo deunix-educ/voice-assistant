@@ -151,13 +151,14 @@ def fp_mic():
     f = FP("INMP441_Module", "Micro INMP441, carte ronde Ø14, 2 x 3 trous au pas 2,54 (entraxe 7,62) ; origine = centre. "
                             "Rangée haute : GND VDD SD ; rangée basse : L/R WS SCK")
     r = D.MIC_ROW / 2
-    for num, x, y in ((5, -2.54, -r), (6, 0, -r), (3, 2.54, -r), (4, -2.54, r), (2, 0, r), (1, 2.54, r)):
+    # Un libellé par pastille (et non un texte par rangée) : il suit la pastille quand le module est tourné.
+    for num, x, y, lab in ((5, -2.54, -r, "GND"), (6, 0, -r, "VDD"), (3, 2.54, -r, "SD"),
+                           (4, -2.54, r, "L/R"), (2, 0, r, "WS"), (1, 2.54, r, "SCK")):
         f.pad(num, x, y, square=(num == 5))
+        f.text(lab, x, y + (-1.7 if y < 0 else 1.7), "F.SilkS", 0.8)
     f.circle(0, 0, D.MIC_D / 2, "F.SilkS")
     f.circle(0, 0, D.MIC_D / 2 + 0.25, "F.CrtYd", 0.05)
     f.circle(0, 0, 0.75, "F.Fab")
-    f.text("GND VDD SD", 0, -r - 1.4, "F.SilkS", 0.8)
-    f.text("L/R WS SCK", 0, r + 1.4, "F.SilkS", 0.8)
     return f.render((0, -D.MIC_D / 2 - 1.5), (0, D.MIC_D / 2 + 1.5))
 
 
