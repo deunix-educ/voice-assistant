@@ -74,6 +74,7 @@ def symbols():
 
 
 # --------------------------------------------------------------------------------------------- empreintes
+SILK_W = 0.15       # trait et épaisseur de texte minimaux de la sérigraphie (minimum d'Aisler : 0,15 mm)
 class FP:
     def __init__(self, name, descr, attr="through_hole"):
         self.name = name
@@ -82,6 +83,7 @@ class FP:
         self.attr = attr
 
     def line(self, x1, y1, x2, y2, layer, w=0.12):
+        w = max(w, SILK_W) if layer.endswith("SilkS") else w
         self.body += (f'\t(fp_line (start {F(x1)} {F(y1)}) (end {F(x2)} {F(y2)}) '
                       f'(stroke (width {w}) (type solid)) (layer "{layer}"))\n')
 
@@ -90,13 +92,14 @@ class FP:
             self.line(a, b, c, d, layer, w)
 
     def circle(self, cx, cy, r, layer, w=0.12):
+        w = max(w, SILK_W) if layer.endswith("SilkS") else w
         self.body += (f'\t(fp_circle (center {F(cx)} {F(cy)}) (end {F(cx + r)} {F(cy)}) '
                       f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
 
     def text(self, s, x, y, layer="F.SilkS", size=0.8, ang=0, justify=None):
         j = f" (justify {justify})" if justify else ""
         self.body += (f'\t(fp_text user "{s}" (at {F(x)} {F(y)} {ang}) (layer "{layer}") '
-                      f'(effects (font (size {size} {size}) (thickness 0.12)){j}))\n')
+                      f'(effects (font (size {size} {size}) (thickness {SILK_W})){j}))\n')
 
     def pad(self, num, x, y, d=1.7, drill=1.0, square=False):
         shape = "rect" if square else "circle"

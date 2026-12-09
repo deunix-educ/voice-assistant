@@ -24,6 +24,8 @@ EDGE = 0.35          # cuivre - bord de carte
 VIA_D, VIA_DRILL = 0.8, 0.4
 WIDTH = {"+5V": 0.8, "+3V3": 0.5}
 DEFAULT_W = 0.25
+SILK_W = 0.15        # trait de sérigraphie minimal
+HOLE_GAP = 0.35      # bord à bord minimal entre deux trous (Aisler : 0,3 mm), pris avec une marge
 G = 0.1              # pas de la grille de routage
 GW, GH = int(round(D.BOARD_W / G)) + 1, int(round(D.BOARD_H / G)) + 1
 
@@ -284,6 +286,13 @@ def build():
             fp.Reference().SetVisible(False)
         elif ref in REF_AT:
             fp.Reference().SetPosition(V(*REF_AT[ref]))
+        for g in fp.GraphicalItems():          # sérigraphie : traits et textes d'au moins 0,15 mm (minimum d'Aisler)
+            if g.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                if g.GetClass() == "PCB_TEXT":
+                    g.SetTextThickness(max(g.GetTextThickness(), MM(SILK_W)))
+                else:
+                    g.SetWidth(max(g.GetWidth(), MM(SILK_W)))
+        fp.Reference().SetTextThickness(max(fp.Reference().GetTextThickness(), MM(SILK_W)))
         board.Add(fp)
         for pad in fp.Pads():
             num = pad.GetNumber()
@@ -393,6 +402,9 @@ def build():
             if it.net != "GND" and l in it.layers:
                 stamp(vb[l], it, CLEAR + VIA_D / 2 + 0.15)
     placed = []
+    holes = [(pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), pcbnew.ToMM(p.GetDrillSize().x))
+             for f in board.GetFootprints() for p in f.Pads() if p.GetDrillSize().x > 0]
+    holes += [(x, y, VIA_DRILL) for _, x, y in router.vias]
     for gy in np.arange(3.0, D.BOARD_H - 2.0, 4.0):
         for gx in np.arange(3.0, D.BOARD_W - 2.0, 4.0):
             for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
@@ -400,6 +412,9 @@ def build():
                 if inside[j, i] or vb[0][j, i] or vb[1][j, i]:
                     continue
                 x, y = i * G, j * G
+                if any(math.hypot(x - hx, y - hy) - (hd + VIA_DRILL) / 2 < HOLE_GAP for hx, hy, hd in holes):
+                    continue                    # trop près d'un trou existant (espacement trou-trou)
+                holes.append((x, y, VIA_DRILL))
                 v = pcbnew.PCB_VIA(board)
                 v.SetViaType(pcbnew.VIATYPE_THROUGH)
                 v.SetPosition(V(x, y))
