@@ -4,6 +4,7 @@ Le routage est fait par un routeur A* maison (grille de 0,1 mm, 2 couches, vias)
 est un point de départ vérifiable (DRC de KiCad), pas un produit fini : l'utilisateur peut la reprendre dans KiCad.
 """
 import heapq
+import json
 import math
 import os
 import sys
@@ -254,6 +255,24 @@ class Router:
                 self.add_item(Item("seg", net, (layer,), a, b, width / 2))
 
 
+PRO = os.path.join(HERE, "..", "voice-assistant.kicad_pro")
+
+
+def fix_project_rules():
+    """L'enregistrement de la carte réécrit le .kicad_pro avec les règles par défaut de KiCad : on remet celles du projet
+    (espacement de perçages 0,3 mm, texte de sérigraphie 0,15 mm, les deux en erreur ; minimums d'Aisler)."""
+    with open(PRO, encoding="utf-8") as f:
+        pro = json.load(f)
+    bs = pro["board"]["design_settings"]
+    bs["rules"]["min_hole_to_hole"] = 0.3
+    bs["rules"]["min_text_thickness"] = 0.15
+    bs["rule_severities"]["hole_to_hole"] = "error"
+    bs["rule_severities"]["text_thickness"] = "error"
+    with open(PRO, "w", encoding="utf-8") as f:
+        json.dump(pro, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
 # ------------------------------------------------------------------------------------------------ carte
 def build():
     board = pcbnew.CreateEmptyBoard()
@@ -484,6 +503,7 @@ def build():
     b2.BuildConnectivity()
     pcbnew.ZONE_FILLER(b2).Fill(b2.Zones())
     b2.Save(OUT)
+    fix_project_rules()
     return failed, router
 
 

@@ -165,7 +165,7 @@ def fp_mic():
     for num, x, y, lab in ((5, -2.54, -r, "GND"), (6, 0, -r, "VDD"), (3, 2.54, -r, "SD"),
                            (4, -2.54, r, "L/R"), (2, 0, r, "WS"), (1, 2.54, r, "SCK")):
         f.pad(num, x, y, square=(num == 5))
-        f.text(lab, x, y + (-1.7 if y < 0 else 1.7), "F.SilkS", 0.8)
+        f.text(lab, x, y + (1.7 if y < 0 else -1.7), "F.SilkS", 0.8)   # côté centre : le cercle (Ø14) croise les libellés extérieurs
     f.circle(0, 0, D.MIC_D / 2, "F.SilkS")
     f.circle(0, 0, D.MIC_D / 2 + 0.25, "F.CrtYd", 0.05)
     f.circle(0, 0, 0.75, "F.Fab")
