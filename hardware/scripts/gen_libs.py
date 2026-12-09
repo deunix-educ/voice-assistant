@@ -126,6 +126,9 @@ def fp_esp():
         # noms des broches, à l'intérieur du module (visibles avant l'enfichage, pour poser les barrettes)
         f.text(D.ESP_LEFT[i][1], x0 + 1.4, y, "F.SilkS", 0.8, 0, "left")
         f.text(D.ESP_RIGHT[i][1], x0 + D.ESP_ROW - 1.4, y, "F.SilkS", 0.8, 0, "right")
+        # copie face arrière, en miroir (lisible en retournant la carte) : le sens de justification est inversé
+        f.text(D.ESP_LEFT[i][1], x0 + 1.4, y, "B.SilkS", 0.8, 0, "right mirror")
+        f.text(D.ESP_RIGHT[i][1], x0 + D.ESP_ROW - 1.4, y, "B.SilkS", 0.8, 0, "left mirror")
     f.rect(0, 0, D.ESP_W, D.ESP_L, "F.SilkS")
     f.rect(-0.25, -0.25, D.ESP_W + 0.25, D.ESP_L + 0.25, "F.CrtYd", 0.05)
     ux = (D.ESP_W - D.ESP_USB_W) / 2
