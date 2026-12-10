@@ -147,22 +147,24 @@ kicad-cli sch erc voice-assistant.kicad_sch ; kicad-cli pcb drc --schematic-pari
 `voice-assistant-eurocircuits.zip` (9 fichiers, 2 couches, épaisseur 1,55 mm côté Eurocircuits), `voice-assistant-aisler.zip`
 (HASL sans plomb, **cuivre 35 µm**, pas 70 µm) et `voice-assistant-gerbers.zip` (générique). Carte conforme aux règles d'Aisler
 relevées sur leur forum (piste 0,25, isolement 0,2, vias 0,4/0,8, sérigraphie 0,15, trous à 0,3 mm l'un de l'autre, cuivre
-rempli à 0,5 mm du bord). **Rien n'est commandé, fabriqué ni essayé.** Fabricant : non choisi (Eurocircuits : contrôle de fichiers et
+rempli à 0,5 mm du bord). **Essai papier fait le 2026-12-10** (PDF imprimé à 100 %, règle à 50 mm) : les modules
+correspondent aux empreintes. **Rien n'est commandé, fabriqué ni essayé électriquement.** Fabricant : non choisi (Eurocircuits : contrôle de fichiers et
 test électrique, sans doute plus cher ; Aisler : plus simple, 3 cartes minimum ; aucun prix relevé).
 
 **À faire, dans l'ordre**
 
-1. **Essai papier** (le plus important) : imprimer `pcb-echelle-1.pdf` à 100 %, vérifier la règle de 50 mm, poser le Super Mini
-   (entraxe 15,24 mm supposé), l'ampli (7 trous), le micro (2 × 3 trous), le R503 sur le cercle de 25 mm
-   (écrou 30 mm supposé), le haut-parleur à côté de la carte (oreilles non cotées). Corriger `hardware/scripts/design.py` si une cote est fausse,
-   puis régénérer (§6) **et ré-exporter les gerbers**.
+1. ~~Essai papier~~ : fait le 2026-12-10, modules conformes à l'impression 1:1. Impression : mise à l'échelle « aucune » /
+   « taille réelle » (« ajuster à la page » réduit à 96 % : règle mesurée à 48 mm). À refaire après toute régénération de la
+   carte.
 2. **Noms des broches de l'ampli** : ajouter `LRC BCLK DIN GAIN SD GND Vin` sur l'empreinte (faces avant et arrière, comme pour
    l'ESP32). Aujourd'hui seul le plot carré marque la broche 1 : un module enfiché à 180° mettrait le 5 V sur sa masse.
 3. ~~Confirmer les 21 mm~~ : fait le 2026-12-10, boîte de 95 × 55 × 21 mm intérieurs ; carte coupée à 63 × 53 mm, HP posé au
    fond et soudé sur le bornier de l'ampli ; implantation refaite, gerbers et PDF ré-exportés.
-4. **Commander** : faire passer les gerbers dans le contrôle du fabricant (Eurocircuits : PCB Checker, qui donne la classe de
+4. **Composants** : `hardware/fab/bom-lcsc.csv` (R1, R2, C2, C1, D1, D2, références LCSC à revérifier : stock, pas de 3,5 mm
+   de C1) ; à acheter ailleurs : poussoir 6 × 6, barrettes, câble USB-C de données à fiche coudée latérale (§4.2).
+5. **Commander la carte** : faire passer les gerbers dans le contrôle du fabricant (Eurocircuits : PCB Checker, qui donne la classe de
    perçage des vias de 0,4 mm ; Aisler : extension KiCad « AISLER Push » en repli) avant de payer.
-5. Première carte : contrôles au multimètre de `BROCHAGE.md` §8 avant d'enficher les modules ; ESP32 USB-C alimenté sans
+6. Première carte : contrôles au multimètre de `BROCHAGE.md` §8 avant d'enficher les modules ; ESP32 USB-C alimenté sans
    le haut-parleur d'abord.
 
 **Pièges**
