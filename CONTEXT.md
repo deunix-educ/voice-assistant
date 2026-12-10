@@ -55,7 +55,7 @@ capteur R503 + bouton conservé) — mêmes règles de validation :
 | F6 | Configuration en plusieurs fichiers : `include` (motifs admis), `server/conf/` | **fait** (`0d00b50`) | **oui (2026-10-19)** |
 | F7 | Le serveur démarre avec la machine : service systemd (`make server-install`) | **fait** (`311fde1`) | **oui (2026-10-19)** |
 | F8 | `server/config.example.yaml` versionné, `server/config.yaml` ignoré par git, créé par `make install` / `make config` | **fait** | **oui (2026-10-19)** |
-| H1 | Carte mère KiCad (`hardware/`) et étude de montage 95 × 55 × 21 mm intérieurs (carte 63 × 53, HP posé au fond et soudé sur l'ampli), voir `docs/PCB.md` | **schéma, carte et gerbers faits** (ERC 0, DRC 0, parité OK ; Aisler et Eurocircuits prêts) ; essai papier du PDF 1:1 fait (modules conformes) ; rien commandé ni essayé électriquement ; noms des broches de l'ampli à faire, nomenclature LCSC dans `hardware/fab/bom-lcsc.csv`, voir `docs/PCB.md` §7 | en attente |
+| H1 | Carte mère KiCad (`hardware/`) et étude de montage 95 × 55 × 21 mm intérieurs (carte 63 × 53, HP posé au fond et soudé sur l'ampli), voir `docs/PCB.md` | **schéma, carte et gerbers faits** (ERC 0, DRC 0, parité OK ; Aisler et Eurocircuits prêts) ; essai papier du PDF 1:1 fait (modules conformes) ; rien commandé ni essayé électriquement ; noms des broches de l'ampli sérigraphiés, nomenclature LCSC dans `hardware/fab/bom-lcsc.csv`, voir `docs/PCB.md` §7 | en attente |
 
 **Feuille de route des nœuds domotiques (préparée le 2026-10-19, rien n'est implémenté)** — détail, décisions et critères de fin dans
 `docs/FEUILLE-DE-ROUTE-NOEUDS.md`. Option A = firmware maison (PlatformIO, PubSubClient, ArduinoJson) ; option B = ESPHome. Les étapes

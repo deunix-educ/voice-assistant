@@ -50,7 +50,8 @@ soude directement (ou on met une barrette coudée).
 Les trois mesures marquées « supposé » ou « photo » conditionnent les empreintes : une erreur d'un demi-millimètre sur
 l'entraxe de l'ESP32 interdit de l'enficher. Les corriger dans `hardware/scripts/design.py` (constantes `ESP_ROW`, `AMP_*`,
 `MIC_*`) puis régénérer (§6). Le micro et l'ampli sont à confirmer **face composants vers le haut** : sur la carte, la rangée
-proche de l'ESP32 du micro porte `L/R WS SCK`, l'autre `GND VDD SD` (sérigraphiés).
+proche de l'ESP32 du micro porte `L/R WS SCK`, l'autre `GND VDD SD` (sérigraphiés). Les 7 trous de l'ampli portent
+`LRC BCLK DIN GAIN SD GND VIN` (LRC = plot carré, en haut), sur les deux faces.
 
 ## 3. Schéma
 
@@ -156,8 +157,8 @@ test électrique, sans doute plus cher ; Aisler : plus simple, 3 cartes minimum 
 1. ~~Essai papier~~ : fait le 2026-12-10, modules conformes à l'impression 1:1. Impression : mise à l'échelle « aucune » /
    « taille réelle » (« ajuster à la page » réduit à 96 % : règle mesurée à 48 mm). À refaire après toute régénération de la
    carte.
-2. **Noms des broches de l'ampli** : ajouter `LRC BCLK DIN GAIN SD GND Vin` sur l'empreinte (faces avant et arrière, comme pour
-   l'ESP32). Aujourd'hui seul le plot carré marque la broche 1 : un module enfiché à 180° mettrait le 5 V sur sa masse.
+2. ~~Noms des broches de l'ampli~~ : fait le 2026-12-10, `LRC BCLK DIN GAIN SD GND VIN` sérigraphiés à côté de chaque trou,
+   faces avant et arrière (en miroir), comme pour l'ESP32 ; gerbers et PDF ré-exportés.
 3. ~~Confirmer les 21 mm~~ : fait le 2026-12-10, boîte de 95 × 55 × 21 mm intérieurs ; carte coupée à 63 × 53 mm, HP posé au
    fond et soudé sur le bornier de l'ampli ; implantation refaite, gerbers et PDF ré-exportés.
 4. **Composants** : `hardware/fab/bom-lcsc.csv` (R1, R2, C2, C1, D1, D2, références LCSC à revérifier : stock, pas de 3,5 mm

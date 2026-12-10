@@ -141,11 +141,18 @@ def fp_esp():
     return f.render((D.ESP_W / 2, -2.0), (D.ESP_W / 2, D.ESP_L + 2.0))
 
 
+AMP_PIN_NAMES = ("LRC", "BCLK", "DIN", "GAIN", "SD", "GND", "VIN")   # trous 1 à 7, comme le symbole
+
+
 def fp_amp():
     f = FP("MAX98357A_Module", "Module MAX98357A (photo) : rangée de 7 trous au pas 2,54 ; origine = trou 1 (LRC). "
                                "Pas de trou sous le bornier : le HP est soudé directement sur le module")
-    for i in range(7):
+    for i, name in enumerate(AMP_PIN_NAMES):
         f.pad(i + 1, 2.54 * i, 0, square=(i == 0))
+        # nom de la broche, à l'intérieur du module, perpendiculaire à la rangée (horizontal une fois le module tourné
+        # de 270° sur la carte) : un module enfiché à 180° mettrait le 5 V sur sa masse
+        f.text(name, 2.54 * i, -1.4, "F.SilkS", 0.8, 90, "left")
+        f.text(name, 2.54 * i, -1.4, "B.SilkS", 0.8, 90, "right mirror")
     x0, x1, y1, y0 = -D.AMP_PIN_X0, D.AMP_W - D.AMP_PIN_X0, D.AMP_PIN_EDGE, D.AMP_PIN_EDGE - D.AMP_L
     f.rect(x0, y0, x1, y1, "F.SilkS")
     f.rect(x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, "F.CrtYd", 0.05)
