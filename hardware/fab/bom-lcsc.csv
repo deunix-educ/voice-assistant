@@ -1,0 +1,5 @@
+Quantity,Comment,Designator,Footprint,LCSC Part #,Manufacturer,Manufacturer Part
+2,330R 1% 1/8W,"R1,R2",0805,C17630,UNI-ROYAL,0805W8F3300T5E
+1,100nF 50V X7R,C2,0805,C49678,YAGEO,CC0805KRX7R9BB104
+1,470uF 16V radial D8x11.5 P3.5,C1,CP_Radial_D8.0mm_P3.50mm,C432444,Rubycon,16YXJ470M8X11.5
+2,LED 3mm rouge diffusante,"D1,D2",LED_D3.0mm,C598462,Kingbright,L-934ID

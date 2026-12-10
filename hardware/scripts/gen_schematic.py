@@ -82,7 +82,8 @@ class Sch:
             self.lib[libid] = lib_block(libid)
         return self.lib[libid]
 
-    def symbol(self, libid, ref, value, footprint, x, y, angle=0, uid=None, hide_ref=False, extra_props="", in_bom=True):
+    def symbol(self, libid, ref, value, footprint, x, y, angle=0, uid=None, hide_ref=False, extra_props="", in_bom=True,
+               on_board=True):
         blk = self.need(libid)
         pins = parse_pins(blk)
         pr = props(blk)
@@ -96,7 +97,7 @@ class Sch:
         vx, vy = pos("Value")
         hide = " (hide yes)" if hide_ref else ""
         self.items.append(f'''\t(symbol (lib_id "{libid}") (at {F(x)} {F(y)} {angle}) (unit 1)
-\t\t(exclude_from_sim no) (in_bom {'yes' if in_bom else 'no'}) (on_board yes) (dnp no)
+\t\t(exclude_from_sim no) (in_bom {'yes' if in_bom else 'no'}) (on_board {'yes' if on_board else 'no'}) (dnp no)
 \t\t(uuid "{uid}")
 \t\t(property "Reference" "{ref}" (at {F(rx)} {F(ry)} 0) (effects (font (size 1.27 1.27)){hide}))
 \t\t(property "Value" "{value}" (at {F(vx)} {F(vy)} 0) (effects (font (size 1.27 1.27))))
@@ -169,9 +170,9 @@ class Sch:
 \t(paper "A3")
 \t(title_block
 \t\t(title "Assistant vocal : carte mère (ESP32-S3 Super Mini)")
-\t\t(date "2026-12-09")
-\t\t(rev "A")
-\t\t(comment 1 "Volume disponible 96 x 46 x 21 mm ; carte 94 x 44 mm")
+\t\t(date "2026-12-10")
+\t\t(rev "B")
+\t\t(comment 1 "Volume interieur 95 x 55 x 21 mm ; carte 63 x 53 mm ; HP au fond")
 \t\t(comment 2 "Brochage = firmware/include/pins_esp32_s3_mini.h ; schéma de câblage = docs/wiring-esp32-s3.png")
 \t\t(comment 3 "Généré par hardware/scripts/gen_schematic.py à partir de design.py")
 \t)
@@ -231,10 +232,11 @@ def build():
     s.text("Ampli MAX98357A : alimente en 5 V", 232, 46, 2.0, True)
     s.text("GAIN et SD en l'air : 9 dB, mode moyenne (G+D)/2", 232, 49.5, 1.5)
     s.text("Sortie pontee : jamais de borne du HP a la masse", 232, 52.5, 1.5)
+    s.text("HP hors carte, pose au fond : fils soudes sur le bornier + / - du module", 232, 55.5, 1.5)
     c = C["LS1"]
-    s.symbol(c["sym"], "LS1", c["value"], c["fp"], 330.2, 76.2, 0, uid=c["uid"])
-    for pin, net in c["pins"].items():
-        s.connect("LS1", pin, net)
+    s.symbol(c["sym"], "LS1", c["value"], c["fp"], 330.2, 76.2, 0, uid=c["uid"], on_board=False)
+    for pin in ("1", "2"):
+        s.connect("LS1", pin, None)   # pas de liaison sur la carte : fils soudes sur le bornier + / - de U2
     s.rectangle(228, 42, 350, 106)
 
     # ------------------------------------------------------------------ découplage

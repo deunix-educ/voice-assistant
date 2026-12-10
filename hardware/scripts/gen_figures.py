@@ -25,10 +25,10 @@ PARTS = {   # nom: (x0, x1, z0, z1, couleur)
                   Z_PCB_TOP + HEADER + 1.6 + 1.0, "#2f9b6a"),
     "INMP441": (D.MIC_AT[0] - D.MIC_D / 2, D.MIC_AT[0] + D.MIC_D / 2, Z_PCB_TOP + HEADER, Z_PCB_TOP + HEADER + 1.6 + 1.0,
                 "#8a5fb5"),
-    "C1": (56.5 - 2.55 + 0.3, 56.5 - 2.55 + 0.3 + D.CP_D, Z_PCB_TOP, Z_PCB_TOP + D.CP_H, "#c28a2c"),
-    "SW1": (55.5 - 1.0, 55.5 + 7.5, Z_PCB_TOP, Z_PCB_TOP + D.SW_H, "#777"),
-    "LED": (43.8, 48.7, Z_PCB_TOP, Z_PCB_TOP + D.LED_H + 1.0, "#c0392b"),
-    "HP": (D.SPK_BOX[0], D.SPK_BOX[2], Z_LID - D.SPK_H, Z_LID, "#555"),
+    "C1": (D.PLACE["C1"][0] - 2.25, D.PLACE["C1"][0] - 2.25 + D.CP_D, Z_PCB_TOP, Z_PCB_TOP + D.CP_H, "#c28a2c"),
+    "SW1": (D.PLACE["SW1"][0] - 1.0, D.PLACE["SW1"][0] + 7.5, Z_PCB_TOP, Z_PCB_TOP + D.SW_H, "#777"),
+    "LED": (D.PLACE["D1"][0] - 1.2, D.PLACE["D1"][0] + 3.7, Z_PCB_TOP, Z_PCB_TOP + D.LED_H + 1.0, "#c0392b"),
+    "HP": (D.SPK_BOX[0], D.SPK_BOX[2], 0.0, D.SPK_H, "#555"),
 }
 
 
@@ -42,8 +42,8 @@ def top_view():
          f'font-family="DejaVu Sans, sans-serif">',
          '<rect width="100%" height="100%" fill="#fbfbf8"/>',
          f'<text x="{X(-1)}" y="22" font-size="17" font-weight="bold" fill="#1b1b1b">'
-         'Implantation : carte 94 × 44 mm dans le volume 96 × 46 mm (vue de dessus, couvercle ôté)</text>',
-         f'<rect x="{X(-1)}" y="{Y(-1)}" width="{96 * S}" height="{46 * S}" fill="none" stroke="#888" stroke-width="1.5" '
+         f'Implantation : carte {D.BOARD_W:.0f} × {D.BOARD_H:.0f} mm dans le volume {D.VOLUME[0]:.0f} × {D.VOLUME[1]:.0f} mm (vue de dessus, couvercle ôté)</text>',
+         f'<rect x="{X(-1)}" y="{Y(-1)}" width="{D.VOLUME[0] * S}" height="{D.VOLUME[1] * S}" fill="none" stroke="#888" stroke-width="1.5" '
          f'stroke-dasharray="7 4"/>',
          f'<rect x="{X(0)}" y="{Y(0)}" width="{D.BOARD_W * S}" height="{D.BOARD_H * S}" rx="{D.CORNER_R * S}" fill="#1f5a3a" '
          f'stroke="#0d2e1d" stroke-width="2"/>']
@@ -107,16 +107,15 @@ def top_view():
     lab(D.ESP_AT[0] + D.ESP_W / 2, 4.0, "USB-C", "#222", 11)
     lab(D.AMP_P1[0] + 9, 6.5, "MAX98357A", "#bff3d9", 12, bold=True)
     lab(mx, my - 8.3, "INMP441 (orifice vers le haut)", "#e0ccff", 11)
-    lab((x0 + x1) / 2, y1 - 1.6, "HP 27×30×15 sous le couvercle", "#eee", 11)
-    lab(56.5 + 3, 33.7, "C1", "#ffe", 11)
-    lab(58.5, 42.5, "PTT", "#eee", 11)
-    lab(45.0, 31.0, "D1", "#eee", 10)
-    lab(45.0, 35.8, "D2", "#eee", 10)
-    lab(65.8, 33.9, "HP", "#eee", 10)
+    lab((x0 + x1) / 2, y1 - 1.6, "HP 27×30×15 posé au fond", "#333", 11)
+    lab(D.PLACE["C1"][0] + 3, D.PLACE["C1"][1] + 2.2, "C1", "#ffe", 11)
+    lab(D.PLACE["SW1"][0] + 3.25, D.PLACE["SW1"][1] + 4.7, "PTT", "#eee", 11)
+    lab(D.PLACE["D1"][0], D.PLACE["D1"][1] - 2.0, "D1", "#eee", 10)
+    lab(D.PLACE["D2"][0], D.PLACE["D2"][1] - 2.0, "D2", "#eee", 10)
     # légende
     ly = Y(D.VOLUME[1]) + 22
     items = [("#ff6b5e", "piste face avant"), ("#59a6ff", "piste face arrière"), ("#e8c14a", "zone sous le R503 : pas de pièce haute"),
-             ("#cfcfcf", "haut-parleur fixé au couvercle (z 6 à 21 mm)")]
+             ("#cfcfcf", "HP posé au fond (z 0 à 15)")]
     lx = X(-1)
     for col, txt in items:
         o.append(f'<rect x="{lx}" y="{ly - 10}" width="16" height="10" fill="{col}"/>')
@@ -138,16 +137,16 @@ def section():
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{Hh:.0f}" viewBox="0 0 {W:.0f} {Hh:.0f}" '
          f'font-family="DejaVu Sans, sans-serif">', '<rect width="100%" height="100%" fill="#fbfbf8"/>',
          f'<text x="{X(-1)}" y="22" font-size="17" font-weight="bold" fill="#1b1b1b">'
-         'Bilan des hauteurs : vue de côté (projection sur la longueur, volume 96 × 21 mm)</text>']
+         f'Bilan des hauteurs : vue de côté (projection sur la longueur, volume {D.VOLUME[0]:.0f} × {D.VOLUME[2]:.0f} mm)</text>']
     # enveloppe
-    o.append(f'<rect x="{X(-1)}" y="{Z(Z_LID)}" width="{96 * S}" height="{Z_LID * S}" fill="none" stroke="#888" stroke-width="1.5" '
+    o.append(f'<rect x="{X(-1)}" y="{Z(Z_LID)}" width="{D.VOLUME[0] * S}" height="{Z_LID * S}" fill="none" stroke="#888" stroke-width="1.5" '
              f'stroke-dasharray="7 4"/>')
-    o.append(f'<rect x="{X(-1)}" y="{Z(Z_LID + LID_T)}" width="{96 * S}" height="{LID_T * S}" fill="#d8d8d0" stroke="#999"/>')
-    o.append(f'<rect x="{X(-1)}" y="{Z(0)}" width="{96 * S}" height="{2 * S}" fill="#d8d8d0" stroke="#999"/>')
+    o.append(f'<rect x="{X(-1)}" y="{Z(Z_LID + LID_T)}" width="{D.VOLUME[0] * S}" height="{LID_T * S}" fill="#d8d8d0" stroke="#999"/>')
+    o.append(f'<rect x="{X(-1)}" y="{Z(0)}" width="{D.VOLUME[0] * S}" height="{2 * S}" fill="#d8d8d0" stroke="#999"/>')
     o.append(f'<text x="{X(30)}" y="{Z(Z_LID + LID_T) - 5}" font-size="11" fill="#666">couvercle (2 mm supposés)</text>')
     # carte
     o.append(f'<rect x="{X(0)}" y="{Z(Z_PCB_TOP)}" width="{D.BOARD_W * S}" height="{D.BOARD_T * S}" fill="#1f5a3a"/>')
-    for hx in (4, 90):
+    for hx in sorted({h[0] for h in D.HOLES}):
         o.append(f'<rect x="{X(hx - 2)}" y="{Z(Z_STANDOFF)}" width="{4 * S}" height="{Z_STANDOFF * S}" fill="#999"/>')
     # sensor
     cx = D.SENSOR_C[0]
@@ -170,8 +169,8 @@ def section():
         o.append(f'<line x1="{X(x)}" y1="{Z(z0)}" x2="{X(x)}" y2="{Z(z1)}" stroke="#c0392b" stroke-width="1.2"/>')
         o.append(f'<text x="{X(x) + 4 + dx}" y="{(Z(z0) + Z(z1)) / 2 + 4}" font-size="11" fill="#c0392b">{txt}</text>')
     dim(cx + 1, FP_REAR, Z_PCB_TOP, "%.1f mm libres sous le R503" % (FP_REAR - Z_PCB_TOP))
-    dim(80, Z_PCB_TOP, Z_LID - D.SPK_H, "%.1f mm sous le HP" % (Z_LID - D.SPK_H - Z_PCB_TOP), -90)
-    dim(59.5, Z_PCB_TOP + D.CP_H, Z_LID, "%.1f mm" % (Z_LID - Z_PCB_TOP - D.CP_H))
+    dim((D.SPK_BOX[0] + D.SPK_BOX[2]) / 2, D.SPK_H, Z_LID, "%.1f mm au-dessus du HP" % (Z_LID - D.SPK_H))
+    dim(D.PLACE["C1"][0] + 3, Z_PCB_TOP + D.CP_H, Z_LID, "%.1f mm" % (Z_LID - Z_PCB_TOP - D.CP_H))
     for k, line in enumerate((
             f"z = 0 : fond intérieur. Carte sur plots de {Z_STANDOFF} mm (dessus à z = {Z_PCB_TOP:.1f}). "
             f"Modules sur barrettes mâles de {HEADER} mm.",

@@ -31,7 +31,7 @@ G = 0.1              # pas de la grille de routage
 GW, GH = int(round(D.BOARD_W / G)) + 1, int(round(D.BOARD_H / G)) + 1
 
 
-REF_HIDE = {"SW1", "LS1", "H1", "H2", "H3", "H4", "U1", "C2", "D1", "D2"}   # U1 : sa référence tombait hors de la carte ; C2 : chevauchait D1
+REF_HIDE = {"SW1", "LS1", "U2", "H1", "H2", "H3", "H4", "U1", "C2", "D1", "D2"}   # U1 : sa référence tombait hors de la carte ; C2 : chevauchait D1
 REF_AT = {}
 
 
@@ -293,6 +293,8 @@ def build():
     pads_by_net = {}
 
     for ref, c in D.COMPONENTS.items():
+        if not c.get("board", True):          # LS1 : HP hors carte
+            continue
         fp = load_fp(c["fp"])
         x, y, ang = D.PLACE[ref]
         fp.SetReference(ref)
@@ -368,7 +370,7 @@ def build():
     arc((W - r, r), (W - r, 0), (W, r)); arc((W - r, H - r), (W, H - r), (W - r, H)); arc((r, H - r), (r, H), (0, H - r)); arc((r, r), (0, r), (r, 0))
 
     # --- réseaux à router, du plus gros au plus fin
-    order = ["+5V", "+3V3", "AMP_BCLK", "AMP_LRC", "AMP_DIN", "SPK_P", "SPK_N", "MIC_SCK", "MIC_WS", "MIC_SD",
+    order = ["+5V", "+3V3", "AMP_BCLK", "AMP_LRC", "AMP_DIN", "MIC_SCK", "MIC_WS", "MIC_SD",
              "FP_SENSOR_TX", "FP_SENSOR_RX", "FP_TOUCH", "PTT", "LED_STATUS", "LED_STATUS_A", "LED_DEMO",
              "LED_DEMO_A"]
     failed = []
@@ -487,16 +489,13 @@ def build():
 
     circ(D.SENSOR_C, D.FP_THREAD_D / 2)
     circ(D.SENSOR_C, D.FP_FLANGE_D / 2)
-    x0, y0, x1, y1 = D.SPK_BOX
-    for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        seg(a, b, pcbnew.Dwgs_User, 0.15)
     text("R503 (axe, filetage M25)", D.SENSOR_C[0], D.SENSOR_C[1] + 6, pcbnew.Dwgs_User, 1.0)
-    text("HP 27x30x15 sous le couvercle", (x0 + x1) / 2, (y0 + y1) / 2, pcbnew.Dwgs_User, 1.0)
-    text("ASSISTANT VOCAL  rev A", 70.0, 3.0, pcbnew.F_SilkS, 1.0)
+    text("ASSISTANT VOCAL  rev B", 40.0, 50.5, pcbnew.F_SilkS, 1.0)
     # fonctions des LED (référence + rôle) et du bouton ; le carré est la cathode (GND)
     text("D1 ETAT", 45.0, 29.8, pcbnew.F_SilkS, 0.8)
     text("D2 DEMO", 46.3, 40.8, pcbnew.F_SilkS, 0.8)
-    text("PTT", 65.2, 40.05, pcbnew.F_SilkS, 1.0)
+    sx, sy = D.PLACE["SW1"][:2]
+    text("PTT", sx + 3.25, sy + 2.25, pcbnew.F_SilkS, 1.0)
 
     board.Save(OUT)
     b2 = pcbnew.LoadBoard(OUT)          # remplissage des plans sur la carte rechargée (connectivité construite)

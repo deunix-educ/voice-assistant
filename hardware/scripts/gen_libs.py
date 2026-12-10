@@ -52,10 +52,10 @@ def symbols():
     out = module_symbol("ESP32-S3_SuperMini", "U", "ESP32-S3 Super Mini", f"{LIB}:ESP32-S3_SuperMini",
                         "Carte ESP32-S3 Super Mini (USB-C, 2 x 9 pattes au pas 2,54)", el, er, [], [])
     out += module_symbol("MAX98357A_Module", "U", "MAX98357A", f"{LIB}:MAX98357A_Module",
-                         "Module ampli I2S classe D (7 trous au pas 2,54 + 2 trous de bornier)",
+                         "Module ampli I2S classe D (7 trous au pas 2,54 ; HP soudé sur le bornier du module)",
                          [("input", "LRC", "1"), ("input", "BCLK", "2"), ("input", "DIN", "3"),
                           ("input", "GAIN", "4"), ("input", "SD", "5")],
-                         [("output", "OUT+", "8"), ("output", "OUT-", "9")],
+                         [],
                          [("power_in", "VIN", "7")], [("power_in", "GND", "6")], half_w=7.62)
     out += module_symbol("INMP441_Module", "U", "INMP441", f"{LIB}:INMP441_Module",
                          "Micro MEMS I2S INMP441, carte ronde, 2 x 3 trous au pas 2,54",
@@ -143,16 +143,12 @@ def fp_esp():
 
 def fp_amp():
     f = FP("MAX98357A_Module", "Module MAX98357A (photo) : rangée de 7 trous au pas 2,54 ; origine = trou 1 (LRC). "
-                               "Trous 8 (OUT+) et 9 (OUT-) = bornier du module")
+                               "Pas de trou sous le bornier : le HP est soudé directement sur le module")
     for i in range(7):
         f.pad(i + 1, 2.54 * i, 0, square=(i == 0))
-    f.pad(8, D.AMP_TERM_X[1], D.AMP_TERM_Y, d=2.4, drill=1.3)
-    f.pad(9, D.AMP_TERM_X[0], D.AMP_TERM_Y, d=2.4, drill=1.3)
     x0, x1, y1, y0 = -D.AMP_PIN_X0, D.AMP_W - D.AMP_PIN_X0, D.AMP_PIN_EDGE, D.AMP_PIN_EDGE - D.AMP_L
     f.rect(x0, y0, x1, y1, "F.SilkS")
     f.rect(x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, "F.CrtYd", 0.05)
-    f.text("+", D.AMP_TERM_X[1], D.AMP_TERM_Y - 2.0, "F.SilkS", 1.0)
-    f.text("-", D.AMP_TERM_X[0], D.AMP_TERM_Y - 2.0, "F.SilkS", 1.0)
     f.text("MAX98357A", 7.6, -6.0, "F.SilkS", 0.9)
     return f.render((7.6, y0 - 1.5), (7.6, y1 + 2.5))
 
